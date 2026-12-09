@@ -1,0 +1,15 @@
+{
+  "version": "9.10.168",
+  "parts": 23,
+  "assetRevision": "126",
+  "overlay": "live-ui-168.txt",
+  "entry": "candidate-168.html",
+  "channel": "live",
+  "accounts": true,
+  "cloudSaves": true,
+  "developerTools": false,
+  "experimentalUnlocks": false,
+  "theme": "teal-gold",
+  "candidate": true,
+  "bootstrap": "live-bootstrap-168.js"
+}
