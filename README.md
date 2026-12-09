@@ -1,2 +1,2 @@
-# STIIIZYBON-TD-Live
-  STIIIZYBON Tower Defense - Official Live Game
+# STIIIZYBON Tower Defense — Live
+Production 9.10.126. Cloud backups remain manual. Development storage is separate.
