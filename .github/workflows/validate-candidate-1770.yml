@@ -1,0 +1,13 @@
+name: Validate isolated 1770 candidate
+on:
+  push:
+    branches: ['automation/1770-live-migration']
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node validate.cjs
+        working-directory: candidate-1770

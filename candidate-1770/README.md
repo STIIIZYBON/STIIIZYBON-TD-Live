@@ -1,0 +1,2 @@
+# Isolated gameplay candidate 1770
+Pinned from validated development preview commit 1bacdb0d53dc10a1315ddb93d67fd364438095ff. Launch preview.html in this directory. Accounts and cloud saves intentionally disabled; separate preview namespace. This is a gameplay smoke-test candidate on the live host, NOT a replacement for the public index or a production account migration. Do not import real player backups here. Production account integration requires a separately validated bridge, save migration and database access tests.

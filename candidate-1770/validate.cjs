@@ -1,0 +1,29 @@
+const fs = require('node:fs');
+const vm = require('node:vm');
+const {spawnSync}=require('node:child_process');
+const assert = require('node:assert/strict');
+const read = p => { assert.match(p,/^[\w.-]+$/); return fs.readFileSync(p,'utf8'); };
+(async()=>{
+ const m=JSON.parse(read('preview-version.json'));
+ assert.equal(m.channel,'preview'); assert.equal(m.storagePrefix,'stiiizybon-preview:');
+ for(const k of ['accounts','cloudSaves']) assert.equal(m[k],false);
+ for(const k of ['developerTools','experimentalUnlocks']) assert.equal(m[k],false);
+ assert.match(m.version,/^9\.10\.\d+$/);
+ for(const k of ['entry','bootstrap','assembler','overlay','cosmeticModule','maskModule','familyModule']) assert.ok(read(m[k]).length>0,k);
+ new vm.Script(read(m.bootstrap),{filename:m.bootstrap});
+ let html='',status={};
+ const sandbox={fetch:async url=>{const p=url.split('?')[0];const data=read(p);return {ok:true,status:200,text:async()=>data,json:async()=>JSON.parse(data)}},document:{getElementById:()=>status,open(){},write(v){html=v},close(){}},console};
+ await new vm.Script(read(m.assembler),{filename:m.assembler}).runInNewContext(sandbox);
+ assert.ok(html.length>0,status.textContent||'Assembler produced no output');
+ assert.ok(html.includes('st-release-manifest'));
+ assert.ok(html.includes(m.version));assert.ok(html.includes('stiiizybon-preview:perimeter76_profiles_v1'));assert.ok(!html.includes('stiiizybon-dev:perimeter76_profiles_v1'));assert.ok(!html.includes('Math.max(v.gold,50000)'));assert.ok(html.includes('function stDev1742Enabled(){return false}'));assert.ok(html.includes('const isolatedBench=false&&'));assert.ok(!html.includes("action('Settings','Developer Lab'"));const boot=read(m.bootstrap);const win={};new vm.Script(boot).runInNewContext({document:{getElementById:()=>({textContent:JSON.stringify(m)})},window:win});assert.equal(win.stReleaseConfig.channel,'preview');assert.equal(win.stReleaseConfig.developerTools,false);assert.throws(()=>new vm.Script(boot).runInNewContext({document:{getElementById:()=>({textContent:JSON.stringify({...m,developerTools:true})})},window:{}}));
+ const overlay=read(m.overlay);const smoke=overlay.match(/<script id="release154-smoke">([\s\S]*?)<\/script>/)[1];for(const valid of [true,false]){const button={textContent:'PREVIEW · RELEASE'};const w={stReleaseConfig:valid?m:{...m,developerTools:true},stReleasePolicyOrigin:'startup',stReleaseStartupErrors:()=>[]};new vm.Script(smoke).runInNewContext({window:w,document:{getElementById:id=>id==='release152-button'?button:id==='release168-policy'?{getAttribute:()=>m.bootstrap}:id==='st-release-manifest'?{}:null,scripts:[]}});assert.equal(w.stRelease153Smoke().policyOK,valid);assert.equal(button.textContent,valid?'PREVIEW · RELEASE':'PREVIEW · POLICY ERROR');}assert.ok(overlay.includes('preview-version.json?fresh='));assert.ok(html.includes("const label='PRODUCTION PREVIEW'"));assert.ok(html.includes("Y0('Recruit')"));assert.ok(html.includes("Home:['◆','Frontier Command'"));assert.ok(html.includes("if(['Regression checks','Developer testing','Battle recorder','Developer Lab'].includes(title))return"));assert.ok(!html.includes('expButton(b,"Dedicated testing laboratories",lab91Open);'));assert.ok(!html.includes('expButton(b,"Battle Recorder / Human Tactical Learning",humanArchive);'));assert.ok(html.includes('preview1764-layout'));assert.ok(html.includes('b.textContent="FIELD MANUAL"'));assert.ok(html.includes("n==='FIELD MANUAL'?'Commanders and field equipment'"));assert.ok(!html.includes("action('Training','Sandbox','Reward-free practice'"));assert.ok(!html.includes('expButton(b,"Sandbox / testing range",()=>startLab());'));assert.ok(html.includes("if(window.stReleaseConfig?.developerTools!==true){tt('Sandbox is available in development only');return false;}"));assert.ok(html.includes('combat1765-shortcut'));assert.ok(html.includes('AUTO WAVE ON'));const orbit=html.match(/function st1766OrbitOffset\(x,z,angle\)\{[^}]+\}/)[0];const rotate=new vm.Script(orbit+';st1766OrbitOffset').runInNewContext({});let x=0,z=25;for(let i=0;i<8;i++){[x,z]=rotate(x,z,Math.PI/4);assert.ok(Math.abs(Math.hypot(x,z)-25)<1e-9);}assert.ok(Math.abs(x)<1e-9&&Math.abs(z-25)<1e-9);assert.ok(html.includes('↶ Rotate left'));assert.ok(html.includes('↷ Rotate right'));assert.ok(html.includes('window.st88CameraLocked||document.body.classList.contains("shop39-open")'));assert.ok(html.includes('preview1767-hud-script'));assert.ok(html.includes('grid-template-columns:minmax(0,1.55fr) repeat(5,minmax(0,1fr))'));assert.ok(html.includes('window.st1766Rotate?.(-Math.PI/4)'));assert.ok(html.includes('window.st1766Rotate?.(Math.PI/4)'));assert.ok(html.includes('preview1768-ability-ui'));assert.ok(html.includes("st1768Mode==='smart'&&st1768Status().ready&&st1768Useful(ne)"));assert.ok(html.includes("document.getElementById('btn-auto').textContent='AUTO WAVE OFF'"));assert.ok(html.includes('function st1768Use(){if(!st1768Status().ready)return false;xt();return true;}'));let count=0, modules=0;
+ for(const match of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)){
+ const attrs=match[1];
+ if(!/\bsrc\s*=/.test(attrs)&&/type\s*=\s*["']module["']/i.test(attrs)){const result=spawnSync(process.execPath,['--input-type=module','--check'],{input:match[2],encoding:'utf8',maxBuffer:4*1024*1024});assert.equal(result.status,0,result.stderr||String(result.error||'Module syntax check failed'));modules++;continue;}
+ if(/\bsrc\s*=|type\s*=\s*["'](?:application\/json|importmap|module)["']/i.test(attrs))continue;
+ new vm.Script(match[2],{filename:'assembled-inline-'+(++count)+'.js'});
+ }
+ assert.ok(count>0,'No classic scripts checked');
+ console.log('Assembly passed:',m.version,html.length,'characters;',count,'classic scripts checked; '+modules+' modules checked; browser runtime not tested');
+})().catch(e=>{console.error(e);process.exitCode=1});
