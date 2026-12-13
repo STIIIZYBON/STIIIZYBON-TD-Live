@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "edits": [
+    [
+      "b.textContent=\"EXPANSION / TRAINING\"",
+      "b.textContent=\"FIELD MANUAL\""
+    ],
+    [
+      "n.includes('TRAINING')?'Training'",
+      "(n.includes('TRAINING')||n==='FIELD MANUAL')?'Training'"
+    ],
+    [
+      "add(g,b,n,'Open field terminal','▣')",
+      "add(g,b,n,n==='FIELD MANUAL'?'Commanders and field equipment':'Open field terminal','▣')"
+    ],
+    [
+      "const menu=document.createElement('button');menu.type='button';menu.textContent='Menu';",
+      "const combat1765=document.createElement('button');combat1765.type='button';combat1765.textContent='Combat';combat1765.id='combat1765-shortcut';combat1765.onclick=()=>{const p=by('simple-more-panel');if(p)p.hidden=true;Array.from(by('field-tabs')?.children||[]).find(x=>x.textContent==='Combat')?.click()};const build1765=dock.querySelector('[data-action=\"shop39-toggle\"]');if(build1765)build1765.after(combat1765);else dock.append(combat1765);const menu=document.createElement('button');menu.type='button';menu.textContent='Menu';"
+    ],
+    [
+      "?\"AUTO ON\":\"AUTO OFF\"",
+      "?\"AUTO WAVE ON\":\"AUTO WAVE OFF\""
+    ],
+    [
+      "AUTO OFF",
+      "AUTO WAVE OFF"
+    ],
+    [
+      "function Vc(i,e=!0){",
+      "function st1766OrbitOffset(x,z,angle){const c=Math.cos(angle),s=Math.sin(angle);return [x*c+z*s,z*c-x*s];}function st1766Rotate(angle){if(v.phase!==\"playing\"||window.st88CameraLocked||document.body.classList.contains(\"shop39-open\")||!Number.isFinite(angle))return false;cameraMotion53=null;const offset=At.position.clone().sub(dt.target);const [x,z]=st1766OrbitOffset(offset.x,offset.z,angle);At.position.set(dt.target.x+x,dt.target.y+offset.y,dt.target.z+z);dt.update();return true;}window.st1766Rotate=st1766Rotate;function Vc(i,e=!0){"
+    ],
+    [
+      "const groups={Combat:['btn-auto','btn-hero','btn-strike','btn-freeze','btn-scavenge'],Camera:['btn-focus-vault','btn-focus-spawn','battle-focus','spectator-toggle']",
+      "const groups={Combat:['btn-auto','btn-hero','btn-strike','btn-freeze','btn-scavenge'],Camera:['btn-focus-vault','btn-focus-spawn','battle-focus','spectator-toggle']"
+    ],
+    [
+      "if(name==='Pip-Boy'){content.replaceChildren();window.renderVaultPip(content)}",
+      "if(name==='Camera'){for(const [label,angle] of [['↶ Rotate left',-Math.PI/4],['↷ Rotate right',Math.PI/4]]){const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=()=>window.st1766Rotate(angle);content.append(b)}const reset=document.createElement('button');reset.type='button';reset.textContent='Reset view';reset.onclick=()=>by('zoom-reset')?.click();content.append(reset)}if(name==='Pip-Boy'){content.replaceChildren();window.renderVaultPip(content)}"
+    ],
+    [
+      "function xt(){let L=D.hero;",
+      "let st1768Mode='smart';function st1768Status(){const h=D.hero;return {mode:st1768Mode,ready:t.phase==='playing'&&t.waveActive&&!t.paused&&!t.clean&&!!h?.mesh&&!(h.cd>0)&&!(h.recovery>0),cooldown:Math.max(0,Math.ceil(h?.cd||0)),deployed:!!h?.mesh,wave:!!t.waveActive,paused:!!t.paused,name:commanders[t.commander]?.ultimate||'Rally pulse'};}function st1768Use(){if(!st1768Status().ready)return false;xt();return true;}function st1768Useful(h){return t.enemies.some(e=>e.alive&&!e.entering&&e.mesh&&Math.hypot(h.x-e.mesh.position.x,h.z-e.mesh.position.z)<8.5);}window.st1768Ability={status:st1768Status,use:st1768Use,toggle:()=>{st1768Mode=st1768Mode==='smart'?'manual':'smart';return st1768Mode}};function xt(){let L=D.hero;"
+    ],
+    [
+      "ne.cd=Math.max(0,ne.cd-L),ne.shot-=L,ne.rally=Math.max(0,ne.rally-L);",
+      "ne.cd=Math.max(0,ne.cd-L),ne.shot-=L,ne.rally=Math.max(0,ne.rally-L);if(st1768Mode==='smart'&&st1768Status().ready&&st1768Useful(ne))st1768Use();"
+    ],
+    [
+      "document.getElementById('btn-auto').textContent='AUTO OFF'",
+      "document.getElementById('btn-auto').textContent='AUTO WAVE OFF'"
+    ]
+  ]
+}

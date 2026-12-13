@@ -1,0 +1,27 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>STIIIZYBON PREVIEW</title></head>
+<body style="background:#172019;color:#ffce84;font:18px system-ui;padding:24px">
+<p id="status" role="status" aria-live="polite">Checking latest production preview…</p>
+<button id="retry" type="button">Retry / check for update</button>
+<script>
+(()=>{
+ const status=document.getElementById('status');
+ document.getElementById('retry').onclick=()=>{const url=new URL(location.href);url.searchParams.set('fresh',String(Date.now()));location.replace(url.href)};
+ (async()=>{
+  const controller=new AbortController();
+  const timeout=setTimeout(()=>controller.abort(),15000);
+  try {
+   const r=await fetch('preview-version.json?fresh='+Date.now(),{cache:'no-store',signal:controller.signal});
+   if(!r.ok)throw Error('Manifest HTTP '+r.status);
+   const m=await r.json();
+   if(!/^9\.10\.\d+$/.test(m.version)||m.channel!=='preview'||m.accounts!==false||m.cloudSaves!==false||m.developerTools!==false||m.experimentalUnlocks!==false||m.storagePrefix!=='stiiizybon-preview:'||m.assembler!=='assemble-preview-'+m.version.split('.')[2]+'.js')throw Error('Invalid preview release');
+   status.textContent='Loading PREVIEW '+m.version+'…';
+   const s=document.createElement('script');
+   s.src=m.assembler+'?fresh='+Date.now();
+   s.onerror=()=>{status.textContent='Assembler failed to load — tap Retry.'};
+   document.body.append(s);
+  } catch(e){status.textContent=(controller.signal.aborted?'Update check timed out':e.message)+' — tap Retry.'}
+  finally{clearTimeout(timeout)}
+ })();
+})();
+</script></body></html>

@@ -1,0 +1,21 @@
+{
+  "version": "9.10.1770",
+  "parts": 19,
+  "assetRevision": "131",
+  "overlay": "ui-preview-1770.txt",
+  "entry": "preview.html",
+  "channel": "preview",
+  "accounts": false,
+  "cloudSaves": false,
+  "developerTools": false,
+  "experimentalUnlocks": false,
+  "bootstrap": "preview-bootstrap-1770.js",
+  "assembler": "assemble-preview-1770.js",
+  "cosmeticModule": "freak174-module.txt",
+  "maskModule": "mask174-module.txt",
+  "expectedMasks": 84,
+  "familyModule": "origins1744-module.txt",
+  "storagePrefix": "stiiizybon-preview:",
+  "sharedGameplay": "shared-gameplay-1770.json",
+  "sharedHud": "shared-hud-1770.txt"
+}
