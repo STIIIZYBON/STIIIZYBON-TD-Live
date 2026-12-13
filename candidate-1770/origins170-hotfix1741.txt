@@ -1,0 +1,20 @@
+function stOrigins170Model(id,e){
+const root=new Yu.Group(),body=new Yu.Group();root.add(body);body.scale.setScalar(e.size);const joints=[];root.userData.combat81={body,joints};root.userData.originsBranch=id;
+const family=id.includes('ashwing')?'ashwing':'sasquatch',advanced=id==='ashwing_queen'||id==='alpha_sasquatch';
+const mats={};function mesh(p,geo,color,x,y,z,glow=false){const key=color+':'+glow;if(!mats[key])mats[key]=glow?new Yu.MeshBasicMaterial({color}):new Yu.MeshLambertMaterial({color});const m=new Yu.Mesh(geo,mats[key]);m.position.set(x,y,z);p.add(m);return m}
+const box=(p,w,h,d,c,x,y,z,g=false)=>mesh(p,new Yu.BoxGeometry(w,h,d),c,x,y,z,g);
+const ball=(p,r,c,x,y,z,sx=1,sy=1,sz=1)=>{const m=mesh(p,new Yu.SphereGeometry(r,7,5),c,x,y,z);m.scale.set(sx,sy,sz);return m};
+const spike=(p,r,h,c,x,y,z,rz=0)=>{const m=mesh(p,new Yu.ConeGeometry(r,h,5),c,x,y,z);m.rotation.z=rz;return m};
+const pivot=(x,y,z,kind,side)=>{const g=new Yu.Group();g.position.set(x,y,z);body.add(g);joints.push({g,kind,side});return g};
+const bone=0xd3b78d;
+if(family==='ashwing'){const skin=advanced?0x34243f:0x4b352d, membrane=advanced?0x793e91:0xa0492f,glow=advanced?0xf17cff:0xff982d;
+ball(body,.35,skin,0,.36,0,.8,.85,1.65);const h=pivot(0,.48,.50,'head',1);ball(h,.21,skin,0,0,0,1,.9,1.25);ball(h,.13,skin,0,-.09,.19,.8,.65,1.4);
+for(const k of [-1,1]){box(h,.09,.055,.05,glow,k*.11,.045,.22,true);spike(h,.07,.35,bone,k*.15,.22,-.02,-k*.48);const w=pivot(k*.20,.40,0,'wing',k);const span=advanced?1.95:1.60;const pts=[0,0,.25,k*span,0,.06,k*span*.78,0,-.46,0,0,.25,k*span*.78,0,-.46,k*span*.48,0,-.25,0,0,.25,k*span*.48,0,-.25,k*.24,0,-.60];const geo=new Yu.BufferGeometry();geo.setAttribute('position',new Yu.Float32BufferAttribute(pts,3));geo.computeVertexNormals();const m=mesh(w,geo,membrane,0,0,0);m.material.side=Yu.DoubleSide;box(w,span,.055,.065,skin,k*span*.48,0,.13).rotation.y=k*.12;if(advanced)spike(h,.045,.23,bone,k*.075,.27,.08,-k*.14);}
+if(advanced)spike(h,.065,.39,0xc69a52,0,.32,.02);
+const tail=pivot(0,.28,-.40,'tail',1);spike(tail,.11,.70,skin,0,0,-.30).rotation.x=-Math.PI/2;
+}else{const fur=advanced?0x41483c:0x65513b,dark=0x302e25,glow=advanced?0xcaff38:0x75cf43;
+ball(body,.48,fur,0,.84,0,1.18,1.05,.72);ball(body,.34,dark,0,.51,0,1,.60,.76);const h=pivot(0,1.23,.12,'head',1);ball(h,.25,fur,0,0,0,1.1,.94,.92);box(h,.43,.10,.12,dark,0,.06,.19);ball(h,.15,dark,0,-.09,.19,1.12,.75,.6);
+for(const k of [-1,1]){box(h,.075,.045,.04,glow,k*.11,.025,.25,true);const arm=pivot(k*.50,1.05,0,'arm',k);ball(arm,.23,fur,0,-.15,0,1,1.55,.90);ball(arm,.18,dark,k*.03,-.50,.07,1,1.45,.95);const leg=pivot(k*.22,.48,0,'leg',k);ball(leg,.17,fur,0,-.18,0,1,1.45,1);box(leg,.27,.16,.35,dark,0,-.40,.09);spike(body,.09,.24,glow,k*.30,1.13,-.12,k*.45);if(advanced){box(arm,.33,.22,.34,0x74776a,0,-.02,0);spike(arm,.10,.35,bone,k*.15,.18,0,-k*.40);spike(h,.065,.24,bone,k*.19,.16,-.03,-k*.40);}}
+if(advanced)for(let i=0;i<3;i++)spike(body,.09,.24,glow,0,1.10-i*.15,-.32);
+}return root;}
+function stOrigins170Install(){const defs=[['ashwing','scorchbeast','Ashwing',0xa0492f],['ashwing_queen','queen','Ashwing Queen',0x793e91],['nuclear_sasquatch','behemoth','Nuclear Sasquatch',0x65513b],['alpha_sasquatch','earle','Alpha Sasquatch',0x41483c]];for(const [id,base,name,color] of defs){if(!G0[base]||G0[id])throw Error('Origins enemy definition conflict '+id);G0[id]={...G0[base],name,color,reward:{...G0[base].reward},originsFamily:id.includes('ashwing')?'ashwing':'sasquatch'};}window.stOrigins170Combat=()=>({registered:defs.map(([id])=>({id,name:G0[id].name,type:G0[id].type,ability:G0[id].ability,boss:!!G0[id].boss})),scope:'experimental definitions; schedule assigned separately'});}
