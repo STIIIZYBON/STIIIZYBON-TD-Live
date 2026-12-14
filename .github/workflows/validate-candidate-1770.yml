@@ -1,7 +1,7 @@
 name: Validate isolated 1770 candidate
 on:
   push:
-    branches: ['automation/1770-live-migration', 'automation/1772-startup-fix']
+    branches: ['automation/**']
 permissions:
   contents: read
 jobs:
