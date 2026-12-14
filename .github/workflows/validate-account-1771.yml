@@ -1,0 +1,13 @@
+name: Validate isolated account candidate
+on:
+  push:
+    branches: ['automation/1771-account-test']
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node validate.cjs && node validate-account.cjs
+        working-directory: candidate-1770

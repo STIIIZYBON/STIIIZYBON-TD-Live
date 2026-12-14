@@ -1,0 +1,21 @@
+{
+  "version": "9.10.1771",
+  "parts": 19,
+  "assetRevision": "131",
+  "overlay": "ui-account-1771.txt",
+  "entry": "account-test.html",
+  "channel": "account-test",
+  "accounts": true,
+  "cloudSaves": false,
+  "developerTools": false,
+  "experimentalUnlocks": false,
+  "bootstrap": "account-bootstrap-1771.js",
+  "assembler": "assemble-account-1771.js",
+  "cosmeticModule": "freak174-module.txt",
+  "maskModule": "mask174-module.txt",
+  "expectedMasks": 84,
+  "familyModule": "origins1744-module.txt",
+  "storagePrefix": "stiiizybon-account-test:",
+  "sharedGameplay": "shared-gameplay-1770.json",
+  "sharedHud": "shared-hud-1770.txt"
+}
